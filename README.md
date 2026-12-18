@@ -72,12 +72,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Deployment
-
-The application is deployed using Streamlit Community Cloud and connected directly to this GitHub repository.
-
-[View Live Application](https://olympicdatasetill2016.streamlit.app/)
-
 ## Author
 
 **Soham Jha**
