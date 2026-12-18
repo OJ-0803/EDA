@@ -2,7 +2,7 @@
 
 An interactive Exploratory Data Analysis (EDA) project exploring 120 years of Olympic history (1896–2016), built using Python and Streamlit.
 
-**Live Application:** https://olympicdatasetill2016.streamlit.app/
+**Live Application:** https://olympicdatasettill2016.streamlit.app/
 
 ## Project Overview
 
