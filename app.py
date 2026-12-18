@@ -22,9 +22,29 @@ h2 {
 </style>
 """, unsafe_allow_html=True)
 
-# Reading the data 
-df = pd.read_csv('athlete_events.csv')
-region_df = pd.read_csv('noc_regions.csv')
+import gdown
+
+@st.cache_data
+def load_data():
+
+    gdown.download(
+        id='1wROtRlllofrA2SlLfBXrnksO1RWppx4T',
+        output='athlete_events.csv',
+        quiet=True
+    )
+
+    gdown.download(
+        id='1Jcb-IsCgQAP1rgGzJw1LkgKgnXstK90-',
+        output='noc_regions.csv',
+        quiet=True
+    )
+
+    df = pd.read_csv('athlete_events.csv')
+    region_df = pd.read_csv('noc_regions.csv')
+
+    return df, region_df
+
+df, region_df = load_data()
 
 df = preprocessor.preprocess(df,region_df)
 st.sidebar.title('Olympics Analysis')
