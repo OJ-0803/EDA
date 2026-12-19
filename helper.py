@@ -110,7 +110,9 @@ def height_weight(df,sport):
         temp_df  = athlete_df[athlete_df['Sport']==sport]
         return temp_df
     else:
-        return temp_df
+        temp_df = athlete_df.copy()
+    
+    return temp_df
     
     
 def male_female(df):
