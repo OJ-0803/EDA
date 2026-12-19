@@ -222,6 +222,7 @@ if user_menu=='Athlete wise Analysis':
     
     
     
+    
     st.title("Height vs Weight - Medal Distribution")
 
     selected_sport = st.selectbox('Select a sport', sport_list)
@@ -232,7 +233,7 @@ if user_menu=='Athlete wise Analysis':
     plot_df = temp_df.dropna(subset=['Height', 'Weight'])
 
     if plot_df.empty:
-        st.info(f"No height and weight data available for         {selected_sport}.")
+        st.info(f"No height and weight data available for   {selected_sport}.")
     else:
         fig, ax = plt.subplots()
 
@@ -245,7 +246,7 @@ if user_menu=='Athlete wise Analysis':
             ax=ax)
 
         st.pyplot(fig)
-    
+
     
     st.title('Male - Female participation 1890-2016')
     final = helper.male_female(df)
