@@ -222,17 +222,29 @@ if user_menu=='Athlete wise Analysis':
     
     
     
-    sport_list = df['Sport'].unique().tolist()
-    sport_list.sort()
-    sport_list.insert(0,'Overall')
-    
-    st.title("Height vs Weight - Medal Distribution : ")
-    selected_sport  = st.selectbox('Select a sport', sport_list)
-    temp_df = helper.height_weight(df,selected_sport)
-    fig,ax = plt.subplots()
-    ax = sns.scatterplot(temp_df,x='Weight', y='Height',hue='Medal',style=temp_df['Sex'],size=100)
-    
-    st.pyplot(fig)
+    st.title("Height vs Weight - Medal Distribution")
+
+    selected_sport = st.selectbox('Select a sport', sport_list)
+
+    temp_df = helper.height_weight(df, selected_sport)
+
+# Check availability of height and weight data
+    plot_df = temp_df.dropna(subset=['Height', 'Weight'])
+
+    if plot_df.empty:
+        st.info(f"No height and weight data available for         {selected_sport}.")
+    else:
+        fig, ax = plt.subplots()
+
+        sns.scatterplot(
+            data=plot_df,
+            x='Weight',
+            y='Height',
+            hue='Medal',
+            style='Sex',
+            ax=ax)
+
+        st.pyplot(fig)
     
     
     st.title('Male - Female participation 1890-2016')
