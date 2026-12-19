@@ -222,6 +222,10 @@ if user_menu=='Athlete wise Analysis':
     
     
     
+    sport_list = df['Sport'].unique().tolist()
+    sport_list.sort()
+    sport_list.insert(0, 'Overall')
+
     
     st.title("Height vs Weight - Medal Distribution")
 
