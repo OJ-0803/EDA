@@ -56,8 +56,8 @@ The datasets are hosted on Google Drive and downloaded by the application when i
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/OJ-0803/EDA.git
-cd EDA
+git clone https://github.com/OJ-0803/Olympic_games.git
+cd Olympic_games
 ```
 
 **2. Install dependencies**
