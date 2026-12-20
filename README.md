@@ -28,7 +28,7 @@ This project explores historical Olympic data to identify patterns and trends ac
 ## Project Structure
 
 ```text
-EDA/
+Olympic_games/
 │
 ├── app.py
 ├── helper.py
